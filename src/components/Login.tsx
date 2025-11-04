@@ -1,6 +1,9 @@
 import { useFormik } from "formik";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
+import type { RootState } from "../toolkit/store";
+
 
 // ✅ Validation Schema using Yup
 const LoginSchema = Yup.object({
@@ -15,6 +18,8 @@ const LoginSchema = Yup.object({
 const LoginForm = () => {
 
   const navigate = useNavigate();
+
+  const getData = useSelector((state:RootState) => state.counter.value);
 
   const formik = useFormik({
     initialValues: {
@@ -32,12 +37,14 @@ const LoginForm = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-cyan-500 to-blue-600 px-8">
+      {/* <button onClick={() => dispatch(decrement(2))}>-</button>
+      <button onClick={() => dispatch(increment(3))}>+</button> */}
       <form
         onSubmit={formik.handleSubmit}
         className="bg-white w-full max-w-3xl p-10 rounded-2xl shadow-lg"
       >
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">
-          Login
+          Login {getData}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
